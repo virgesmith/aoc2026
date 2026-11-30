@@ -1,0 +1,9 @@
+.ruff_cache
+*.egg-info
+
+.env
+
+.env
+.venv/
+__pycache__/
+day*.txt
