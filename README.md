@@ -16,3 +16,5 @@ Requires an AOC session cookie to download the puzzle input. Store it as AOC_SES
 
 I used to think I was pretty good at these sort of things. I attempt the solutions myself, then get AI to review them and
 produce their own (generally far better) solution :(
+
+See [AGENTS.md](AGENTS.md)
