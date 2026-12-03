@@ -35,6 +35,10 @@ for them.
 | Linter / formatter | `ruff` (`uv run ruff check`, `uv run ruff format`) |
 | Type checker | `ty` (`uv run ty check`) |
 | Run a day | `uv run dayN.py` |
+| Pre-commit hooks | `uv run pre-commit run --all-files` (uv-lock, ruff check `--fix`, ruff format, ty) |
+
+Pre-commit runs these checks on every commit. Run the hooks before saying code is clean, and never skip them with
+`--no-verify`.
 
 ## Conventions
 
@@ -55,7 +59,7 @@ When reviewing a day's solution, check:
 2. **Complexity** — will it scale to the real input, and to part 2?
 3. **`itrx` usage** — loops or comprehensions that read better as a chain, or `itrx` gaps worth raising.
 4. **Clarity** — names, structure, and parsing kept separate from solving.
-5. **Types & ruff** — clean.
+5. **Types & ruff** — clean, i.e. `uv run pre-commit run --all-files` passes.
 
 ## Inputs & Secrets
 

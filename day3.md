@@ -4,37 +4,43 @@
 
 **Verdict: correct, but part 2 is about 100× slower than it needs to be.** The examples (1, 5) match, and so do
 your real answers (277, 1103). Ruff and ty are clean. The whole file takes about 10s, almost all of it in part 2.
-One change brings that down to 0.1s, but the obvious version of that change quietly breaks your `// 2`.
+One small change brings that down to 0.1s.
 
 ### Complexity: why part 2 is slow
 
 `trees` is collected into a tuple, so each `(y2, x2) in trees` is a linear scan of all 1,290 trees. You do that for
 about 830k pairs, which makes part 2 O(n³) when the pair loop alone is O(n²). Membership tests belong in a set,
-where each one is O(1) on average.
-
-### Correctness: the `// 2` depends on iteration order
-
-The tempting fix is `.collect(set)`. Do that and part 2 returns **1094 instead of 1103**, with no error.
-
-The reason: `combinations` yields pairs in the order of its input. Your list is row-major, so in every pair the
-first tree comes earlier in reading order, and the direction `(y1 - y0, x1 - x0)` always lies in one half-plane.
-Now take a square and order its corners the same way. The earliest corner and the latest corner are always
-*opposite* each other, so each of the two paths around the square between them is two edges that both point
-"forwards". Going round the square in one direction, two edges point forwards and two point backwards. Your
-rotation only finds the square from edges oriented one way round, so exactly 2 of its 4 edges find it. That is
-where the factor of 2 comes from, and it only holds while the pairs come out in reading order. A set has no order,
-so some squares are then found once or three times instead of twice.
-
-The safe fix keeps the list for iterating and adds a set for lookups:
+where each one is O(1) on average. Keep the tuple for iterating and add a set for the lookups:
 
 ```python
 tree_set = set(trees)
 ...
-if (y2, x2) in tree_set and (y3, x3) in tree_set:
+return (y2, x2) in tree_set and (y3, x3) in tree_set
 ```
 
-That gives 1103 in about 0.1s. If you keep the `// 2`, make the comment say why it's 2 and that it relies on
-reading order. As written, "each square is counted twice" reads as if any order would do.
+This changes only speed: `trees` has no duplicates, so the tuple and the set hold the same points and every
+lookup gives the same answer. You still get 1103, now in about 0.1s.
+
+### A trap to avoid: the `// 2` relies on reading order
+
+This isn't a bug in your code, but it is a trap in the obvious alternative. If you write `.collect(set)` and run
+`combinations` over the set too, part 2 returns **1094** with no error. The raw count is then 2189, which is odd, so
+it can't be "each square twice".
+
+Why order matters: from the pair (p, q), your rotation looks for the square on one particular side of the edge
+p → q. A square has four edges, and each edge can be walked in two directions. Only one of those directions has
+the square on the side you check, so four directed edges find any given square: u, rot(u), −u and −rot(u).
+`combinations` keeps its input's order, so each pair is oriented from the earlier tree to the later one. Your tuple
+is in reading order, so every direction q − p points "forwards" in reading order (down, or right along the same
+row). Of u and −u exactly one points forwards, and likewise for rot(u) and −rot(u), so exactly 2 of the 4 are
+generated. That is where the 2 comes from.
+
+A set iterates in no particular order, so the pairs come out oriented arbitrarily. Some squares are then found
+0, 1, 3 or 4 times, and the total no longer halves.
+
+So the set for lookups is fine. Just don't iterate over it. And if you keep the `// 2`, make the comment say it
+depends on `trees` being in reading order. As written, "each square is counted twice" reads as if any order would
+do.
 
 ### `itrx` usage and clarity
 
