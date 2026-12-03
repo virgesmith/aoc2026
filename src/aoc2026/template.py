@@ -30,10 +30,10 @@ def part2(raw_data: str) -> int:
 
 if __name__ == "__main__":
     print(part1(test_data))  #
-    print(part1(data))  #
+    # print(part1(data))  #
 
-    print(part2(test_data))  #
-    print(part2(data))  #
+    # print(part2(test_data))  #
+    # print(part2(data))  #
 '''
 
 

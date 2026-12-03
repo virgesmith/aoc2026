@@ -74,7 +74,7 @@ def part1(raw_data: str) -> int:
 
 
 def part2(raw_data: str) -> int:
-    # Max walk = 6 per step, minus one lap, plus the lowest non-r colour index (proof in day2_ai.md).
+    # Max walk = 6 per step, minus one lap, plus the lowest non-r colour index (proof in day2.md).
     # Chaining 6 covers the all-r (and empty) case: every step is then a full lap.
     lowest = Itr(raw_data).map(COLOURS.index).filter(bool).chain([6]).min()
     return 6 * (len(raw_data) - 1) + lowest

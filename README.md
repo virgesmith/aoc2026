@@ -1,7 +1,7 @@
 # [AoC 2026](https://adventofcode.com/) Solutions
 
 Road-testing my [itrx](https://pypi.org/project/itrx/) package: all solutions implemented using `itrx` as much as
-possible. Possibly also [xenoform-rs](https://pypi.org/project/itrx/)
+possible. Possibly also [xenoform-rs](https://pypi.org/project/itrx/), if appropriate.
 
 Start a new day with:
 
@@ -14,7 +14,5 @@ Requires an AOC session cookie to download the puzzle input. Store it as AOC_SES
 
 ## AI policy
 
-I used to think I was pretty good at these sort of things. I attempt the solutions myself, then get AI to review them and
-produce their own (generally far better) solution :(
-
-See [AGENTS.md](AGENTS.md)
+I used to think I was pretty good at these sort of things. I attempt the solutions myself (e.g. [day1.py](day1.py)), then get AI to review them and
+produce their own (generally far better) solution 🙁 (e.g. [day1.md](day1.md)) - see also [AGENTS.md](AGENTS.md).

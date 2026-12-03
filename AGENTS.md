@@ -17,7 +17,7 @@ for them.
    which technique applies) before giving code.
 2. **Review first, then counter-propose.** Once the maintainer has a solution, review it: correctness,
    edge cases, complexity, clarity and use of `itrx`. Then write and explain the agent's own solution in
-   `dayN_ai.md` for comparison. Never overwrite `dayN.py`.
+   `dayN.md` for comparison. Never overwrite `dayN.py`.
 3. **Justify trade-offs, not just conclusions.** Explain *why* the alternative approach is better (the
    algorithm, the data structure, the complexity) and why not the obvious one. The reasoning is the
    transferable knowledge.
