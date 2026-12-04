@@ -1,4 +1,3 @@
-from operator import add
 from pathlib import Path
 
 from itrx import Itr
@@ -50,8 +49,8 @@ def part1(raw_data: str) -> int:
 
 
 def part2(raw_data: str) -> int:
-    codes = Itr(raw_data.splitlines()).reduce(add)
-    return solve(Itr([codes]))
+    codes = Itr(raw_data.replace("\n", "").splitlines())
+    return solve(codes)
 
 
 if __name__ == "__main__":
